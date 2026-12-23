@@ -41,8 +41,8 @@ export default function Login() {
   const handleGoogle = async () => {
     setError('')
     try {
-      const cred = await firebaseGoogleSignIn()
-      const user = saveFirebaseUser(cred.user)
+      const firebaseUser = await firebaseGoogleSignIn()
+      const user = saveFirebaseUser(firebaseUser)
       dispatch(setAuthUser(user))
       navigate('/')
     } catch (err) {
