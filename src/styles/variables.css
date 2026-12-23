@@ -1,0 +1,56 @@
+/* light theme variables */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Brand */
+  --color-primary: #facc15;
+  --color-primary-hover: #eab308;
+  --color-primary-soft: #fef9c3;
+
+  /* Background */
+  --color-background: #f8f9fb;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f1f5f9;
+
+  /* Text */
+  --color-text-primary: #263244;
+  --color-text-secondary: #526075;
+  --color-text-muted: #8b9bb0;
+
+  /* Borders */
+  --color-border: #e2e8f0;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+/* dark mode variables  */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Brand */
+  --color-primary: #facc15;
+  --color-primary-hover: #fde047;
+  --color-primary-soft: #3b3210;
+
+  /* Background */
+  --color-background: #0b1120;
+  --color-surface: #111827;
+  --color-surface-secondary: #1e293b;
+
+  /* Text */
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+
+  /* Borders */
+  --color-border: #263449;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.25);
+}

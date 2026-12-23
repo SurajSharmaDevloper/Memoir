@@ -1,0 +1,362 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function hasOnlyKeys(data, allowed) {
+      return data.keys().hasOnly(allowed);
+    }
+
+    function hasRequiredKeys(data, required) {
+      return data.keys().hasAll(required);
+    }
+
+    function taskListExists(userId, listId) {
+      return listId is string
+        && listId.size() > 0
+        && exists(/databases/$(database)/documents/users/$(userId)/taskLists/$(listId));
+    }
+
+
+    function validNote(data) {
+      return hasOnlyKeys(data, [
+          'title', 'content', 'label', 'color', 'isPinned', 'isArchived', 'createdAt', 'updatedAt'
+        ])
+        && hasRequiredKeys(data, ['title', 'content', 'label', 'color', 'isPinned', 'createdAt', 'updatedAt'])
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 300
+        && data.content is string && data.content.size() <= 20000
+        && data.label in ['Work', 'Personal', 'Ideas']
+        && data.color in ['cream', 'mustard', 'sage', 'sky', 'blush']
+        && data.isPinned is bool
+        && (!data.keys().hasAny(['isArchived']) || data.isArchived is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function validTask(data) {
+      return hasOnlyKeys(data, [
+          'title', 'description', 'priority', 'status', 'dueDate', 'listId', 'createdAt', 'updatedAt', 'isArchived'
+        ])
+        && hasRequiredKeys(data, ['title', 'priority', 'status', 'listId', 'createdAt', 'updatedAt', 'isArchived'])
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 300
+        && (!data.keys().hasAny(['description']) || data.description is string)
+        && data.priority in ['Low', 'Medium', 'High']
+        && data.status in ['pending', 'completed']
+        && (!data.keys().hasAny(['dueDate']) || data.dueDate == null || data.dueDate is timestamp)
+        && data.listId is string && data.listId.size() > 0 && data.listId.size() <= 150
+        && data.createdAt is timestamp && data.updatedAt is timestamp
+        && data.isArchived is bool;
+    }
+
+    function validTaskList(data) {
+      return hasOnlyKeys(data, ['name', 'createdAt', 'updatedAt', 'isArchived'])
+        && hasRequiredKeys(data, ['name', 'createdAt', 'updatedAt', 'isArchived'])
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 100
+        && data.createdAt is timestamp && data.updatedAt is timestamp
+        && data.isArchived is bool;
+    }
+
+    function validEvent(data) {
+      return hasOnlyKeys(data, [
+          'title', 'description', 'date', 'startTime', 'endTime', 'category', 'reminderId', 'createdAt', 'updatedAt'
+        ])
+        && hasRequiredKeys(data, ['title', 'description', 'date', 'category', 'createdAt', 'updatedAt'])
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 300
+        && data.description is string && data.description.size() <= 5000
+        && data.date is timestamp
+        && (!data.keys().hasAny(['startTime']) || data.startTime is string)
+        && (!data.keys().hasAny(['endTime']) || data.endTime is string)
+        && data.category is string && data.category.size() <= 100
+        && (!data.keys().hasAny(['reminderId']) || data.reminderId is string || data.reminderId == null)
+        && data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
+
+    function validReminder(data) {
+      return hasOnlyKeys(data, [
+          'title', 'description', 'reminderDate', 'reminderTime', 'daysBefore', 'repeatType', 'status', 'eventId', 'createdAt', 'updatedAt'
+        ])
+        && hasRequiredKeys(data, [
+          'title', 'description', 'reminderDate', 'reminderTime', 'daysBefore', 'repeatType', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 300
+        && data.description is string && data.description.size() <= 5000
+        && data.reminderDate is timestamp
+        && data.reminderTime is string
+        && data.daysBefore is int && data.daysBefore >= 0 && data.daysBefore <= 365
+        && data.repeatType in ['none', 'daily', 'weekly', 'monthly', 'yearly']
+        && data.status in ['active', 'completed', 'dismissed']
+        && (!data.keys().hasAny(['eventId']) || data.eventId is string || data.eventId == null)
+        && data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
+
+    function validFile(data, userId, fileId) {
+      return hasOnlyKeys(data, [
+          'fileName', 'originalName', 'fileType', 'fileSize', 'storagePath', 'downloadURL', 'coverURL',
+          'lastReadPage', 'isArchived', 'createdAt', 'updatedAt'
+        ])
+        && hasRequiredKeys(data, [
+          'fileName', 'originalName', 'fileType', 'fileSize', 'storagePath', 'downloadURL',
+          'isArchived', 'createdAt', 'updatedAt'
+        ])
+        && data.fileName is string && data.fileName.size() > 0 && data.fileName.size() <= 255
+        && data.originalName is string && data.originalName.size() > 0 && data.originalName.size() <= 255
+        && data.fileType is string && data.fileType.size() <= 150
+        && data.fileSize is int && data.fileSize >= 0
+        && data.storagePath == 'users/' + userId + '/files/' + fileId
+        && data.downloadURL is string
+        && (!data.keys().hasAny(['coverURL']) || data.coverURL is string || data.coverURL == null)
+        && (!data.keys().hasAny(['lastReadPage']) || (data.lastReadPage is int && data.lastReadPage >= 0))
+        && data.isArchived is bool
+        && data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
+
+    function validProfile(data) {
+      return hasOnlyKeys(data, [
+          'displayName', 'firstName', 'lastName', 'email', 'photoURL', 'avatar', 'bio',
+          'country', 'city', 'countryCode', 'mobileNumber', 'timezone', 'age', 'socialLinks',
+          'createdAt', 'updatedAt'
+        ])
+        && hasRequiredKeys(data, ['createdAt', 'updatedAt'])
+        && (!data.keys().hasAny(['displayName']) || (data.displayName is string && data.displayName.size() <= 120))
+        && (!data.keys().hasAny(['firstName']) || (data.firstName is string && data.firstName.size() <= 60))
+        && (!data.keys().hasAny(['lastName']) || (data.lastName is string && data.lastName.size() <= 60))
+        && (!data.keys().hasAny(['email']) || (data.email is string && data.email == request.auth.token.get('email', '')))
+        && (!data.keys().hasAny(['photoURL']) || data.photoURL is string || data.photoURL == null)
+        && (!data.keys().hasAny(['avatar']) || data.avatar == null || (data.avatar is string && data.avatar.size() <= 850000))
+        && (!data.keys().hasAny(['bio']) || (data.bio is string && data.bio.size() <= 500))
+        && (!data.keys().hasAny(['country']) || (data.country is string && data.country.size() <= 100))
+        && (!data.keys().hasAny(['city']) || (data.city is string && data.city.size() <= 100))
+        && (!data.keys().hasAny(['countryCode']) || (data.countryCode is string && data.countryCode.size() <= 10))
+        && (!data.keys().hasAny(['mobileNumber']) || (data.mobileNumber is string && data.mobileNumber.size() <= 30))
+        && (!data.keys().hasAny(['timezone']) || (data.timezone is string && data.timezone.size() <= 80))
+        && (!data.keys().hasAny(['age']) || data.age == null || (data.age is int && data.age >= 13 && data.age <= 120))
+        && (!data.keys().hasAny(['socialLinks']) || data.socialLinks is map)
+        && data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
+
+    function validPreferences(data) {
+      return hasOnlyKeys(data, [
+          'theme', 'fontPreference', 'displayPreferences', 'notificationPreferences',
+          'emailNotifications', 'browserNotifications', 'createdAt', 'updatedAt'
+        ])
+        && hasRequiredKeys(data, ['createdAt', 'updatedAt'])
+        && (!data.keys().hasAny(['theme']) || data.theme in ['light', 'dark', 'system'])
+        && (!data.keys().hasAny(['fontPreference']) || data.fontPreference is string)
+        && (!data.keys().hasAny(['displayPreferences']) || data.displayPreferences is map)
+        && (!data.keys().hasAny(['notificationPreferences']) || data.notificationPreferences is map)
+        && (!data.keys().hasAny(['emailNotifications']) || data.emailNotifications is bool)
+        && (!data.keys().hasAny(['browserNotifications']) || data.browserNotifications is bool)
+        && data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
+
+    function validTrashItem(data) {
+      return hasOnlyKeys(data, [
+          'deletedAt', 'originalCollection', 'originalId', 'itemType', 'snapshot', 'expiresAt'
+        ])
+        && hasRequiredKeys(data, ['deletedAt', 'originalCollection', 'originalId', 'itemType', 'snapshot', 'expiresAt'])
+        && data.deletedAt is timestamp && data.expiresAt is timestamp
+        && data.expiresAt >= data.deletedAt + duration.value(5, 'd') - duration.value(1, 'm')
+        && data.expiresAt <= data.deletedAt + duration.value(5, 'd') + duration.value(1, 'm')
+        && data.originalCollection in ['notes', 'tasks', 'taskLists', 'calendarEvents', 'events', 'reminders', 'files']
+        && data.originalId is string && data.originalId.size() > 0 && data.originalId.size() <= 150
+        && data.itemType in ['note', 'task', 'taskList', 'calendarEvent', 'event', 'reminder', 'file']
+        && data.snapshot is map
+        && ((data.originalCollection == 'notes' && data.itemType == 'note')
+          || (data.originalCollection == 'tasks' && data.itemType == 'task')
+          || (data.originalCollection == 'taskLists' && data.itemType == 'taskList')
+          || (data.originalCollection == 'calendarEvents' && data.itemType == 'calendarEvent')
+          || (data.originalCollection == 'events' && data.itemType == 'event')
+          || (data.originalCollection == 'reminders' && data.itemType == 'reminder')
+          || (data.originalCollection == 'files' && data.itemType == 'file'));
+    }
+
+    function validNotification(data) {
+      return hasOnlyKeys(data, ['title', 'body', 'type', 'isRead', 'readAt', 'createdAt', 'updatedAt'])
+        && hasRequiredKeys(data, ['title', 'body', 'type', 'isRead', 'createdAt', 'updatedAt'])
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 200
+        && data.body is string && data.body.size() <= 2000
+        && data.type is string && data.type.size() > 0 && data.type.size() <= 100
+        && data.isRead is bool
+        && (!data.keys().hasAny(['readAt']) || data.readAt is timestamp || data.readAt == null)
+        && data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow read: if owns(userId);
+      allow write: if false;
+
+      match /notes/{noteId} {
+        allow read: if owns(userId);
+        allow create: if owns(userId)
+          && validNote(request.resource.data)
+          && request.resource.data.updatedAt == request.time;
+        allow update: if owns(userId)
+          && validNote(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'title', 'content', 'label', 'color', 'isPinned', 'isArchived', 'updatedAt'
+          ]);
+        allow delete: if owns(userId);
+      }
+
+      match /tasks/{taskId} {
+        allow read: if owns(userId);
+        allow create: if owns(userId)
+          && validTask(request.resource.data)
+          && taskListExists(userId, request.resource.data.listId)
+          && request.resource.data.updatedAt == request.time;
+        allow update: if owns(userId)
+          && validTask(request.resource.data)
+          && taskListExists(userId, request.resource.data.listId)
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'title', 'description', 'priority', 'status', 'dueDate', 'listId', 'isArchived', 'updatedAt'
+          ]);
+        allow delete: if owns(userId);
+      }
+
+      match /taskLists/{listId} {
+        allow read: if owns(userId);
+        allow create: if owns(userId)
+          && validTaskList(request.resource.data)
+          && request.resource.data.updatedAt == request.time;
+        allow update: if owns(userId)
+          && validTaskList(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'isArchived', 'updatedAt']);
+        // Keep list documents available while tasks may still reference them.
+        // The app can archive a list; hard deletion needs a transaction that
+        // first reassigns or bins its tasks.
+        allow delete: if false;
+      }
+
+      match /calendarEvents/{eventId} {
+        allow read: if owns(userId);
+        allow create: if owns(userId)
+          && validEvent(request.resource.data)
+          && request.resource.data.updatedAt == request.time;
+        allow update: if owns(userId)
+          && validEvent(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'title', 'description', 'date', 'startTime', 'endTime', 'category', 'reminderId', 'updatedAt'
+          ]);
+        allow delete: if owns(userId);
+      }
+
+      match /events/{eventId} {
+        allow read: if owns(userId);
+        allow create: if owns(userId)
+          && validEvent(request.resource.data)
+          && request.resource.data.updatedAt == request.time;
+        allow update: if owns(userId)
+          && validEvent(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'title', 'description', 'date', 'startTime', 'endTime', 'category', 'reminderId', 'updatedAt'
+          ]);
+        allow delete: if owns(userId);
+      }
+
+      match /reminders/{reminderId} {
+        allow read: if owns(userId);
+        allow create: if owns(userId)
+          && validReminder(request.resource.data)
+          && request.resource.data.updatedAt == request.time;
+        allow update: if owns(userId)
+          && validReminder(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'title', 'description', 'reminderDate', 'reminderTime', 'daysBefore', 'repeatType', 'status', 'eventId', 'updatedAt'
+          ]);
+        allow delete: if owns(userId);
+      }
+
+      match /files/{fileId} {
+        allow read: if owns(userId);
+        allow create: if owns(userId)
+          && validFile(request.resource.data, userId, fileId)
+          && request.resource.data.updatedAt == request.time;
+        allow update: if owns(userId)
+          && validFile(request.resource.data, userId, fileId)
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'fileName', 'originalName', 'fileType', 'fileSize', 'storagePath', 'downloadURL',
+            'coverURL', 'lastReadPage', 'isArchived', 'updatedAt'
+          ]);
+        allow delete: if owns(userId);
+      }
+
+      match /profile/{profileId} {
+        allow read: if owns(userId) && profileId == 'main';
+        allow create: if owns(userId)
+          && profileId == 'main'
+          && validProfile(request.resource.data)
+          && request.resource.data.updatedAt == request.time;
+        allow update: if owns(userId)
+          && profileId == 'main'
+          && validProfile(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'displayName', 'firstName', 'lastName', 'email', 'photoURL', 'avatar', 'bio',
+            'country', 'city', 'countryCode', 'mobileNumber', 'timezone', 'age', 'socialLinks', 'updatedAt'
+          ]);
+        allow delete: if owns(userId) && profileId == 'main';
+      }
+
+      match /settings/{settingId} {
+        allow read: if owns(userId) && settingId == 'preferences';
+        allow create: if owns(userId)
+          && settingId == 'preferences'
+          && validPreferences(request.resource.data)
+          && request.resource.data.updatedAt == request.time;
+        allow update: if owns(userId)
+          && settingId == 'preferences'
+          && validPreferences(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'theme', 'fontPreference', 'displayPreferences', 'notificationPreferences',
+            'emailNotifications', 'browserNotifications', 'updatedAt'
+          ]);
+        allow delete: if owns(userId) && settingId == 'preferences';
+      }
+
+      match /notifications/{notificationId} {
+        allow read: if owns(userId);
+        allow create, delete: if false;
+        allow update: if owns(userId)
+          && validNotification(request.resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead', 'readAt', 'updatedAt'])
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time
+          && (request.resource.data.isRead == false || request.resource.data.readAt is timestamp);
+      }
+
+      match /trash/{trashId} {
+        allow read: if owns(userId);
+        allow create: if owns(userId) && validTrashItem(request.resource.data)
+          && request.resource.data.deletedAt == request.time
+          && request.resource.data.expiresAt >= request.time + duration.value(5, 'd') - duration.value(1, 'm')
+          && request.resource.data.expiresAt <= request.time + duration.value(5, 'd') + duration.value(1, 'm');
+        allow update: if false;
+        allow delete: if owns(userId);
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

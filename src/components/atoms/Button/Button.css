@@ -1,0 +1,163 @@
+/* =========================================================
+   Unified Memoir Button Atom
+   Solid bright WCAG AA/AAA colors + left-to-right hover sweep
+   ========================================================= */
+
+.memoir-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+  isolation: isolate;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 150ms ease, box-shadow 220ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+[data-theme="dark"] .memoir-btn {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.memoir-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.memoir-btn:hover:not(:disabled)::before {
+  transform: scaleX(1);
+}
+
+.memoir-btn:hover:not(:disabled) {
+  box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.memoir-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.memoir-btn:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+.memoir-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Sizes */
+.memoir-btn--icon { width: 32px; height: 32px; padding: 0; border-radius: 10px; font-size: 14px; }
+.memoir-btn--xs   { height: 32px; padding: 0 12px; border-radius: 10px; font-size: 12px; gap: 6px; }
+.memoir-btn--sm   { height: 36px; padding: 0 14px; border-radius: 12px; font-size: 13px; gap: 6px; }
+.memoir-btn--md   { height: 40px; padding: 0 16px; border-radius: 12px; font-size: 13.5px; gap: 8px; }
+.memoir-btn--lg   { height: 44px; padding: 0 22px; border-radius: 12px; font-size: 14px; gap: 8px; }
+.memoir-btn--full { width: 100%; }
+
+/* Variants (Bright WCAG AA/AAA solid tones) */
+.memoir-btn--amber,
+.memoir-btn--primary {
+  background: #fcd34d;
+  color: #3d240b;
+  border: 1px solid #d97706;
+}
+[data-theme="dark"] .memoir-btn--amber,
+[data-theme="dark"] .memoir-btn--primary { border-color: #fde68a; }
+.memoir-btn--amber::before,
+.memoir-btn--primary::before { background: linear-gradient(90deg, #f59e0b, #fcd34d); }
+.memoir-btn--amber:hover:not(:disabled),
+.memoir-btn--primary:hover:not(:disabled) { color: #0f172a; }
+
+.memoir-btn--outline {
+  background: #ffffff;
+  color: #1e293b;
+  border: 1.5px solid #cbd5e1;
+}
+.memoir-btn--outline::before { background: linear-gradient(90deg, #e2e8f0, #f8fafc); }
+.memoir-btn--outline:hover:not(:disabled) { color: #0f172a; border-color: #94a3b8; }
+
+.memoir-btn--blue {
+  background: #60a5fa;
+  color: #1e293b;
+  border: 1px solid #2563eb;
+}
+[data-theme="dark"] .memoir-btn--blue { border-color: #93c5fd; }
+.memoir-btn--blue::before { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+
+.memoir-btn--indigo {
+  background: #a5b4fc;
+  color: #1e1b4b;
+  border: 1px solid #6366f1;
+}
+[data-theme="dark"] .memoir-btn--indigo { border-color: #c7d2fe; }
+.memoir-btn--indigo::before { background: linear-gradient(90deg, #818cf8, #a5b4fc); }
+
+.memoir-btn--sage {
+  background: #6ee7b7;
+  color: #064e3b;
+  border: 1px solid #059669;
+}
+[data-theme="dark"] .memoir-btn--sage { border-color: #a7f3d0; }
+.memoir-btn--sage::before { background: linear-gradient(90deg, #34d399, #6ee7b7); }
+
+.memoir-btn--coral,
+.memoir-btn--danger {
+  background: #fca5a5;
+  color: #450a0a;
+  border: 1px solid #dc2626;
+}
+[data-theme="dark"] .memoir-btn--coral,
+[data-theme="dark"] .memoir-btn--danger { border-color: #fecaca; }
+.memoir-btn--coral::before,
+.memoir-btn--danger::before { background: linear-gradient(90deg, #f87171, #fca5a5); }
+
+.memoir-btn--neutral,
+.memoir-btn--secondary {
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+}
+.memoir-btn--neutral::before,
+.memoir-btn--secondary::before { background: linear-gradient(90deg, #e2e8f0, #f1f5f9); }
+[data-theme="dark"] .memoir-btn--neutral,
+[data-theme="dark"] .memoir-btn--secondary {
+  background: rgba(30, 41, 59, 0.92);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+[data-theme="dark"] .memoir-btn--neutral::before,
+[data-theme="dark"] .memoir-btn--secondary::before { background: linear-gradient(90deg, #334155, #475569); }
+
+.memoir-btn--ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+.memoir-btn--ghost::before { background: rgba(148, 163, 184, 0.18); }
+.memoir-btn--ghost:hover:not(:disabled) { color: var(--color-text-primary); box-shadow: none; }
+
+.memoir-btn__spinner {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: memoirBtnSpin 700ms linear infinite;
+}
+
+@keyframes memoirBtnSpin {
+  to { transform: rotate(360deg); }
+}
