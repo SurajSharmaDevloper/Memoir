@@ -175,69 +175,131 @@ export default function Calendar() {
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-4">
         <WidgetCard className="xl:col-span-3" tone="blue">
           <div className="overflow-x-auto">
-          <div className="grid min-w-[520px] grid-cols-7 overflow-hidden rounded-xl" style={{ border: `1px solid ${dark ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.12)'}` }}>
-            {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
-              <div
-                key={d}
-                className="py-2 text-center text-xs font-bold"
-                style={{
-                  backgroundColor: dark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.65)',
-                  borderBottom: `1px solid ${dark ? 'rgba(255,255,255,0.10)' : 'rgba(15,23,42,0.10)'}`,
-                }}
-              >
-                {d}
-              </div>
-            ))}
-            {cells.map((cell, i) => {
-              if (!cell) {
+            <div
+              className="grid min-w-[540px] grid-cols-7 overflow-hidden rounded-2xl shadow-sm"
+              style={{ border: `1px solid ${dark ? 'rgba(138,178,236,0.28)' : '#c5d6ee'}` }}
+            >
+              {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d, idx) => {
+                const isWeekend = idx === 0 || idx === 6
                 return (
                   <div
-                    key={`e-${i}`}
-                    className="min-h-[82px]"
+                    key={d}
+                    className="py-2.5 text-center text-xs font-bold uppercase tracking-wider"
                     style={{
-                      borderRight: `1px solid ${dark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)'}`,
-                      borderBottom: `1px solid ${dark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)'}`,
+                      background: isWeekend
+                        ? (dark ? 'rgba(251,191,36,0.16)' : '#fef3c7')
+                        : (dark ? 'rgba(59,130,246,0.18)' : '#e6effc'),
+                      color: isWeekend
+                        ? (dark ? '#fde68a' : '#92400e')
+                        : (dark ? '#bfdbfe' : '#1e4b8a'),
+                      borderBottom: `1.5px solid ${dark ? 'rgba(138,178,236,0.24)' : '#c5d6ee'}`,
+                      borderRight: idx < 6 ? `1px solid ${dark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)'}` : 'none',
                     }}
-                  />
+                  >
+                    {d}
+                  </div>
                 )
-              }
-              const items = byDay.get(cell.key) || []
-              const isToday = cell.key === todayKey
-              const isSel = cell.key === selected
-              return (
-                <button
-                  key={cell.key}
-                  type="button"
-                  onClick={() => setSelected(cell.key)}
-                  className="flex min-h-[82px] cursor-pointer flex-col items-start gap-1 p-1.5 text-left transition-colors"
-                  style={{
-                    backgroundColor: isSel
-                      ? (dark ? 'rgba(252,211,77,0.18)' : '#fef3c7')
-                      : isToday
-                        ? (dark ? 'rgba(96,165,250,0.16)' : '#eff6ff')
-                        : 'transparent',
-                    borderRight: `1px solid ${dark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)'}`,
-                    borderBottom: `1px solid ${dark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)'}`,
-                  }}
-                >
-                  <span className="text-xs font-bold">{cell.day}</span>
-                  {items.slice(0, 2).map((ev) => (
-                    <span
-                      key={ev.id}
-                      className="w-full truncate rounded px-1.5 py-0.5 text-[10px] font-semibold"
+              })}
+              {cells.map((cell, i) => {
+                const colIdx = i % 7
+                const cellBorder = {
+                  borderRight: colIdx < 6 ? `1px solid ${dark ? 'rgba(255,255,255,0.08)' : '#dbe6f5'}` : 'none',
+                  borderBottom: `1px solid ${dark ? 'rgba(255,255,255,0.08)' : '#dbe6f5'}`,
+                }
+                if (!cell) {
+                  return (
+                    <div
+                      key={`e-${i}`}
+                      className="min-h-[88px]"
                       style={{
-                        backgroundColor: ev.kind === 'holiday' ? '#fde68a' : '#a7f3d0',
-                        color: ev.kind === 'holiday' ? '#78350f' : '#064e3b',
+                        ...cellBorder,
+                        backgroundColor: dark ? 'rgba(15,23,42,0.34)' : 'rgba(148,163,184,0.10)',
                       }}
-                    >
-                      {ev.title}
-                    </span>
-                  ))}
-                  {items.length > 2 && <span className="text-[10px] opacity-70">+{items.length - 2} more</span>}
-                </button>
-              )
-            })}
-          </div>
+                    />
+                  )
+                }
+                const items = byDay.get(cell.key) || []
+                const isToday = cell.key === todayKey
+                const isSel = cell.key === selected
+                const isWeekend = colIdx === 0 || colIdx === 6
+                const hasHoliday = items.some((it) => it.kind === 'holiday')
+                const hasPersonal = items.some((it) => it.kind === 'personal')
+
+                const cellBg = isSel
+                  ? (dark ? 'rgba(252,211,77,0.26)' : '#fef08a')
+                  : isToday
+                    ? (dark ? 'rgba(96,165,250,0.24)' : '#dbeafe')
+                    : hasHoliday
+                      ? (dark ? 'rgba(245,158,11,0.14)' : '#fff7e0')
+                      : hasPersonal
+                        ? (dark ? 'rgba(16,185,129,0.14)' : '#ecfdf5')
+                        : isWeekend
+                          ? (dark ? 'rgba(148,163,184,0.09)' : '#f8fafc')
+                          : (dark ? 'rgba(15,23,42,0.18)' : 'rgba(255,255,255,0.72)')
+
+                return (
+                  <button
+                    key={cell.key}
+                    type="button"
+                    onClick={() => setSelected(cell.key)}
+                    className="group flex min-h-[88px] cursor-pointer flex-col items-start gap-1.5 p-2 text-left transition-all hover:brightness-95 dark:hover:brightness-110"
+                    style={{
+                      ...cellBorder,
+                      backgroundColor: cellBg,
+                      boxShadow: isSel ? 'inset 0 0 0 2px #d97706' : isToday ? 'inset 0 0 0 1.5px #3b82f6' : 'none',
+                    }}
+                  >
+                    <div className="flex w-full items-center justify-between">
+                      <span
+                        className="inline-flex h-6 min-w-[24px] items-center justify-center rounded-full px-1.5 text-xs font-bold tabular-nums transition-transform group-hover:scale-105"
+                        style={{
+                          backgroundColor: isSel
+                            ? '#f59e0b'
+                            : isToday
+                              ? '#2563eb'
+                              : isWeekend
+                                ? (dark ? 'rgba(251,191,36,0.16)' : '#fef3c7')
+                                : 'transparent',
+                          color: isSel || isToday
+                            ? '#ffffff'
+                            : isWeekend
+                              ? (dark ? '#fde68a' : '#92400e')
+                              : (dark ? '#e2e8f0' : '#263244'),
+                        }}
+                      >
+                        {cell.day}
+                      </span>
+                      {items.length > 0 && (
+                        <span className="flex items-center gap-0.5">
+                          {hasHoliday && <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />}
+                          {hasPersonal && <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex w-full flex-col gap-1">
+                      {items.slice(0, 2).map((ev) => (
+                        <span
+                          key={ev.id}
+                          className="inline-flex w-full items-center gap-1 truncate rounded-md px-1.5 py-0.5 text-[10px] font-semibold shadow-sm"
+                          style={{
+                            backgroundColor: ev.kind === 'holiday' ? '#fde68a' : '#a7f3d0',
+                            color: ev.kind === 'holiday' ? '#78350f' : '#064e3b',
+                            border: `1px solid ${ev.kind === 'holiday' ? '#f59e0b55' : '#10b98155'}`,
+                          }}
+                        >
+                          <span className="truncate">{ev.title}</span>
+                        </span>
+                      ))}
+                      {items.length > 2 && (
+                        <span className="px-1 text-[10px] font-semibold opacity-75">
+                          +{items.length - 2} more
+                        </span>
+                      )}
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
           </div>
         </WidgetCard>
 

@@ -343,29 +343,45 @@ export default function Dashboard() {
             </div>
           }
         >
-          <div className="grid grid-cols-7 overflow-hidden rounded-xl" style={{ border: `1px solid ${dark ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.12)'}` }}>
-            {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (
-              <div
-                key={i}
-                className="py-1.5 text-center text-[11px] font-bold"
-                style={{
-                  backgroundColor: dark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.6)',
-                  color: dark ? '#cbd5e1' : '#475569',
-                  borderBottom: `1px solid ${dark ? 'rgba(255,255,255,0.10)' : 'rgba(15,23,42,0.10)'}`,
-                }}
-              >
-                {d}
-              </div>
-            ))}
+          <div
+            className="grid grid-cols-7 overflow-hidden rounded-2xl shadow-sm"
+            style={{ border: `1px solid ${dark ? 'rgba(138,178,236,0.28)' : '#c5d6ee'}` }}
+          >
+            {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => {
+              const isWeekend = i === 0 || i === 6
+              return (
+                <div
+                  key={i}
+                  className="py-2 text-center text-[11px] font-bold uppercase tracking-wider"
+                  style={{
+                    backgroundColor: isWeekend
+                      ? (dark ? 'rgba(251,191,36,0.16)' : '#fef3c7')
+                      : (dark ? 'rgba(59,130,246,0.18)' : '#e6effc'),
+                    color: isWeekend
+                      ? (dark ? '#fde68a' : '#92400e')
+                      : (dark ? '#bfdbfe' : '#1e4b8a'),
+                    borderBottom: `1.5px solid ${dark ? 'rgba(138,178,236,0.24)' : '#c5d6ee'}`,
+                    borderRight: i < 6 ? `1px solid ${dark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)'}` : 'none',
+                  }}
+                >
+                  {d}
+                </div>
+              )
+            })}
             {calDays.map((cell, idx) => {
+              const colIdx = idx % 7
+              const cellBorder = {
+                borderRight: colIdx < 6 ? `1px solid ${dark ? 'rgba(255,255,255,0.08)' : '#dbe6f5'}` : 'none',
+                borderBottom: `1px solid ${dark ? 'rgba(255,255,255,0.08)' : '#dbe6f5'}`,
+              }
               if (!cell) {
                 return (
                   <div
                     key={`empty-${idx}`}
-                    className="h-9"
+                    className="h-10"
                     style={{
-                      borderRight: `1px solid ${dark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)'}`,
-                      borderBottom: `1px solid ${dark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)'}`,
+                      ...cellBorder,
+                      backgroundColor: dark ? 'rgba(15,23,42,0.34)' : 'rgba(148,163,184,0.10)',
                     }}
                   />
                 )
@@ -373,25 +389,48 @@ export default function Dashboard() {
               const isToday = cell.key === todayKey
               const isSelected = cell.key === selectedDay
               const hasEvents = eventsByDay.has(cell.key)
+              const isWeekend = colIdx === 0 || colIdx === 6
+              const cellBg = isSelected
+                ? (dark ? 'rgba(252,211,77,0.26)' : '#fef08a')
+                : isToday
+                  ? (dark ? 'rgba(96,165,250,0.24)' : '#dbeafe')
+                  : hasEvents
+                    ? (dark ? 'rgba(16,185,129,0.16)' : '#ecfdf5')
+                    : isWeekend
+                      ? (dark ? 'rgba(148,163,184,0.09)' : '#f8fafc')
+                      : (dark ? 'rgba(15,23,42,0.18)' : 'rgba(255,255,255,0.72)')
               return (
                 <button
                   key={cell.key}
                   type="button"
                   onClick={() => setSelectedDay(cell.key)}
-                  className="relative flex h-9 cursor-pointer flex-col items-center justify-center text-xs font-medium transition-colors"
+                  className="group relative flex h-10 cursor-pointer flex-col items-center justify-center gap-0.5 text-xs font-semibold transition-all hover:brightness-95 dark:hover:brightness-110"
                   style={{
-                    backgroundColor: isSelected
-                      ? '#fcd34d'
-                      : isToday
-                        ? (dark ? 'rgba(96,165,250,0.28)' : '#dbeafe')
-                        : 'transparent',
-                    color: isSelected ? '#451a03' : (dark ? '#f8fafc' : '#0f172a'),
-                    borderRight: `1px solid ${dark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)'}`,
-                    borderBottom: `1px solid ${dark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)'}`,
+                    ...cellBorder,
+                    backgroundColor: cellBg,
+                    boxShadow: isSelected ? 'inset 0 0 0 2px #d97706' : isToday ? 'inset 0 0 0 1.5px #3b82f6' : 'none',
                   }}
                 >
-                  <span>{cell.day}</span>
-                  {hasEvents && <span className="h-1 w-1 rounded-full bg-amber-500" />}
+                  <span
+                    className="inline-flex h-6 min-w-[24px] items-center justify-center rounded-full px-1 text-[11px] font-bold tabular-nums transition-transform group-hover:scale-105"
+                    style={{
+                      backgroundColor: isSelected
+                        ? '#f59e0b'
+                        : isToday
+                          ? '#2563eb'
+                          : isWeekend
+                            ? (dark ? 'rgba(251,191,36,0.16)' : '#fef3c7')
+                            : 'transparent',
+                      color: isSelected || isToday
+                        ? '#ffffff'
+                        : isWeekend
+                          ? (dark ? '#fde68a' : '#92400e')
+                          : (dark ? '#e2e8f0' : '#263244'),
+                    }}
+                  >
+                    {cell.day}
+                  </span>
+                  {hasEvents && <span className="h-1 w-1 rounded-full bg-emerald-500" />}
                 </button>
               )
             })}
