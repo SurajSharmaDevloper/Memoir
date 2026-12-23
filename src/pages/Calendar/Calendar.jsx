@@ -11,6 +11,7 @@ import {
 import BannerHeader, { PAGE_BANNERS } from '@/components/molecules/BannerHeader/BannerHeader'
 import WidgetCard from '@/components/molecules/WidgetCard/WidgetCard'
 import Button from '@/components/atoms/Button/Button'
+import Input from '@/components/atoms/Input/Input'
 import Badge from '@/components/atoms/Badge/Badge'
 import { getMatteCardStyle } from '@/components/molecules/MatteCard/tones'
 
@@ -149,20 +150,17 @@ export default function Calendar() {
             <Button size="icon" variant="ghost" aria-label="Close" onClick={() => setModalOpen(false)} leftIcon={<X size={16} />} />
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <input
+            <Input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Event title…"
-              className="h-10 rounded-xl px-3.5 text-sm outline-none sm:col-span-2"
-              style={{ backgroundColor: dark ? 'rgba(15,23,42,0.55)' : '#fff', border: `1px solid ${dark ? 'rgba(255,255,255,0.14)' : 'rgba(15,23,42,0.14)'}` }}
+              className="sm:col-span-2"
             />
-            <input
+            <Input
               type="date"
               value={dateInput}
               onChange={(e) => setDateInput(e.target.value)}
-              className="h-10 rounded-xl px-3 text-sm outline-none"
-              style={{ backgroundColor: dark ? 'rgba(15,23,42,0.55)' : '#fff', border: `1px solid ${dark ? 'rgba(255,255,255,0.14)' : 'rgba(15,23,42,0.14)'}` }}
             />
           </div>
           <div className="flex justify-end gap-2">

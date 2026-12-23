@@ -10,6 +10,7 @@ import { loadUserProfile, saveUserProfile } from '@/services/firebase/profile'
 import { auth } from '@/services/firebase/auth'
 import WidgetCard from '@/components/molecules/WidgetCard/WidgetCard'
 import Button from '@/components/atoms/Button/Button'
+import Input from '@/components/atoms/Input/Input'
 import { getMatteCardStyle } from '@/components/molecules/MatteCard/tones'
 
 export default function Profile() {
@@ -130,52 +131,32 @@ export default function Profile() {
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <WidgetCard className="lg:col-span-7" tone="blue" title="Personal Information" icon={<UserCircle size={18} weight="duotone" />}>
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-            <div>
-              <label className="mb-1 block text-xs font-semibold uppercase opacity-70">First Name</label>
-              <input className={inputCls} style={inputStyle} value={form.firstName} onChange={(e) => updateField('firstName', e.target.value)} />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-semibold uppercase opacity-70">Last Name</label>
-              <input className={inputCls} style={inputStyle} value={form.lastName} onChange={(e) => updateField('lastName', e.target.value)} />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-semibold uppercase opacity-70">Email (read-only)</label>
-              <input className={`${inputCls} opacity-70`} style={inputStyle} value={user?.email || ''} readOnly />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-semibold uppercase opacity-70">Age</label>
-              <input type="number" className={inputCls} style={inputStyle} value={form.age} onChange={(e) => updateField('age', e.target.value)} />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-semibold uppercase opacity-70">Mobile Number</label>
+            <Input label="First Name" value={form.firstName} onChange={(e) => updateField('firstName', e.target.value)} />
+            <Input label="Last Name" value={form.lastName} onChange={(e) => updateField('lastName', e.target.value)} />
+            <Input label="Email (read-only)" value={user?.email || ''} readOnly />
+            <Input label="Age" type="number" value={form.age} onChange={(e) => updateField('age', e.target.value)} />
+            <div className="flex min-w-0 flex-col gap-1">
+              <span className="text-xs font-semibold uppercase tracking-wide opacity-75" style={{ color: dark ? '#e2e8f0' : '#334155' }}>
+                Mobile Number
+              </span>
               <div className="flex min-w-0 gap-2">
-                <input
-                  className="h-10 w-20 shrink-0 rounded-xl px-2.5 text-center text-sm outline-none focus:ring-2 focus:ring-amber-400"
-                  style={inputStyle}
+                <Input
+                  className="w-20 flex-none shrink-0"
+                  inputClassName="px-2.5 text-center"
                   value={form.countryCode}
                   onChange={(e) => updateField('countryCode', e.target.value)}
                 />
-                <input
-                  className="h-10 min-w-0 flex-1 rounded-xl px-3.5 text-sm outline-none focus:ring-2 focus:ring-amber-400"
-                  style={inputStyle}
+                <Input
+                  className="min-w-0 flex-1"
                   placeholder="Mobile number"
                   value={form.phone}
                   onChange={(e) => updateField('phone', e.target.value)}
                 />
               </div>
             </div>
-            <div>
-              <label className="mb-1 block text-xs font-semibold uppercase opacity-70">Timezone</label>
-              <input className={inputCls} style={inputStyle} value={form.timezone} onChange={(e) => updateField('timezone', e.target.value)} />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-semibold uppercase opacity-70">Country</label>
-              <input className={inputCls} style={inputStyle} value={form.country} onChange={(e) => updateField('country', e.target.value)} />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-semibold uppercase opacity-70">City</label>
-              <input className={inputCls} style={inputStyle} value={form.city} onChange={(e) => updateField('city', e.target.value)} />
-            </div>
+            <Input label="Timezone" value={form.timezone} onChange={(e) => updateField('timezone', e.target.value)} />
+            <Input label="Country" value={form.country} onChange={(e) => updateField('country', e.target.value)} />
+            <Input label="City" value={form.city} onChange={(e) => updateField('city', e.target.value)} />
             <div className="sm:col-span-2">
               <label className="mb-1 block text-xs font-semibold uppercase opacity-70">Bio ({form.bio.length}/500)</label>
               <textarea
@@ -194,16 +175,13 @@ export default function Profile() {
           <WidgetCard tone="indigo" title="Social Links" icon={<ShareNetwork size={18} weight="duotone" />}>
             <div className="flex flex-col gap-3">
               {['website', 'github', 'linkedin', 'x', 'instagram'].map((k) => (
-                <div key={k}>
-                  <label className="mb-1 block text-xs font-semibold uppercase opacity-70">{k}</label>
-                  <input
-                    className={inputCls}
-                    style={inputStyle}
-                    placeholder={`https://${k === 'website' ? 'yourwebsite.com' : `${k}.com/username`}`}
-                    value={form.socialLinks[k] || ''}
-                    onChange={(e) => updateSocial(k, e.target.value)}
-                  />
-                </div>
+                <Input
+                  key={k}
+                  label={k}
+                  placeholder={`https://${k === 'website' ? 'yourwebsite.com' : `${k}.com/username`}`}
+                  value={form.socialLinks[k] || ''}
+                  onChange={(e) => updateSocial(k, e.target.value)}
+                />
               ))}
             </div>
           </WidgetCard>

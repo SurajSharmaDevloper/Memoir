@@ -4,6 +4,7 @@ import { useAppTheme } from '@/hooks/useAppTheme'
 import BannerHeader, { PAGE_BANNERS } from '@/components/molecules/BannerHeader/BannerHeader'
 import WidgetCard from '@/components/molecules/WidgetCard/WidgetCard'
 import Button from '@/components/atoms/Button/Button'
+import Input from '@/components/atoms/Input/Input'
 
 const CONTACT_EMAIL = 'surajsharma.devloper@gmail.com'
 
@@ -57,21 +58,17 @@ export default function Contact() {
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                <input
+                <Input
                   type="text"
                   placeholder="Your name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className={inputCls}
-                  style={inputStyle}
                 />
-                <input
+                <Input
                   type="email"
                   placeholder="Your email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className={inputCls}
-                  style={inputStyle}
                 />
               </div>
               <textarea

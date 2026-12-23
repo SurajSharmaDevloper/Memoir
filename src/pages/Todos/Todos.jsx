@@ -17,6 +17,7 @@ import StatCard from '@/components/molecules/StatCard/StatCard'
 import SearchToolbar from '@/components/molecules/SearchToolbar/SearchToolbar'
 import EmptyState from '@/components/molecules/EmptyState/EmptyState'
 import Button from '@/components/atoms/Button/Button'
+import Input from '@/components/atoms/Input/Input'
 import Badge from '@/components/atoms/Badge/Badge'
 import { getMatteCardStyle } from '@/components/molecules/MatteCard/tones'
 import { SkeletonGrid } from '@/components/atoms/Skeleton/Skeleton'
@@ -90,13 +91,12 @@ export default function Todos() {
       </section>
 
       <form onSubmit={handleAdd} className="flex flex-col gap-3 rounded-2xl p-4 sm:flex-row sm:items-center" style={getMatteCardStyle('blue', dark)}>
-        <input
+        <Input
           type="text"
           value={newTitle}
           onChange={(e) => setNewTitle(e.target.value)}
           placeholder="Add a new task…"
-          className="h-10 min-w-0 flex-1 rounded-xl px-3.5 text-sm outline-none focus:ring-2 focus:ring-amber-400"
-          style={{ backgroundColor: dark ? 'rgba(15,23,42,0.55)' : '#fff', border: `1px solid ${dark ? 'rgba(255,255,255,0.14)' : 'rgba(15,23,42,0.14)'}` }}
+          className="min-w-0 flex-1"
         />
         <select
           value={priority}
@@ -108,12 +108,11 @@ export default function Todos() {
           <option value="Medium">Medium</option>
           <option value="High">High</option>
         </select>
-        <input
+        <Input
           type="date"
           value={dueDate}
           onChange={(e) => setDueDate(e.target.value)}
-          className="h-10 rounded-xl px-3 text-sm outline-none"
-          style={{ backgroundColor: dark ? 'rgba(15,23,42,0.55)' : '#fff', border: `1px solid ${dark ? 'rgba(255,255,255,0.14)' : 'rgba(15,23,42,0.14)'}` }}
+          className="sm:w-44 sm:flex-none"
         />
         <Button type="submit" variant="amber" loading={adding} loadingText="Adding…" leftIcon={<PlusCircle size={16} weight="duotone" />}>
           Add Task

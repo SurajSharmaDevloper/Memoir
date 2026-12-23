@@ -14,7 +14,7 @@ export default function Footer() {
     <footer
       className="relative mt-auto flex flex-col items-center justify-between gap-3 overflow-hidden rounded-2xl px-5 py-3.5 text-xs transition-all duration-200 hover:shadow-lg sm:flex-row"
       style={{
-        backgroundImage: `linear-gradient(115deg, rgba(15,23,42,${dark ? '0.88' : '0.78'}) 0%, rgba(30,41,59,${dark ? '0.76' : '0.62'}) 55%, rgba(15,23,42,${dark ? '0.82' : '0.70'}) 100%), url("${FOOTER_BG_IMAGE}")`,
+        backgroundImage: `linear-gradient(115deg, rgba(15,23,42,${dark ? '0.50' : '0.40'}) 0%, rgba(30,41,59,${dark ? '0.32' : '0.24'}) 55%, rgba(15,23,42,${dark ? '0.22' : '0.14'}) 100%), url("${FOOTER_BG_IMAGE}")`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         border: `1px solid ${dark ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.20)'}`,

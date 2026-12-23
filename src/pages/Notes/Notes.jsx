@@ -18,6 +18,7 @@ import StatCard from '@/components/molecules/StatCard/StatCard'
 import SearchToolbar from '@/components/molecules/SearchToolbar/SearchToolbar'
 import EmptyState from '@/components/molecules/EmptyState/EmptyState'
 import Button from '@/components/atoms/Button/Button'
+import Input from '@/components/atoms/Input/Input'
 import Badge from '@/components/atoms/Badge/Badge'
 import { getMatteCardStyle } from '@/components/molecules/MatteCard/tones'
 import { SkeletonGrid } from '@/components/atoms/Skeleton/Skeleton'
@@ -139,13 +140,12 @@ export default function Notes() {
             <h2 className="text-base font-bold">{editingId ? 'Edit Note' : 'Create Note'}</h2>
             <Button size="icon" variant="ghost" onClick={() => setComposerOpen(false)} aria-label="Close composer" leftIcon={<X size={16} />} />
           </div>
-          <input
+          <Input
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Note title…"
-            className="h-10 rounded-xl px-3.5 text-sm font-semibold outline-none focus:ring-2 focus:ring-amber-400"
-            style={{ backgroundColor: dark ? 'rgba(15,23,42,0.55)' : '#fff', border: `1px solid ${dark ? 'rgba(255,255,255,0.14)' : 'rgba(15,23,42,0.14)'}` }}
+            inputClassName="font-semibold"
           />
           <textarea
             rows={4}

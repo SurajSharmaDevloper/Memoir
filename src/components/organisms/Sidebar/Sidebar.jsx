@@ -72,7 +72,7 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
     let active = true
     loadUserProfile(user.uid).then((p) => {
       if (active) setProfileMeta(p)
-    }).catch(() => {})
+    }).catch(() => { })
 
     const reminderItems = { list: [] }
     const taskItems = { list: [] }
@@ -107,8 +107,8 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
       setNotifications(merged.slice(0, 12))
     }
 
-    const u1 = subscribeToReminders(user.uid, (rows) => { reminderItems.list = rows; sync() }, () => {})
-    const u2 = subscribeToTasks(user.uid, (rows) => { taskItems.list = rows; sync() }, () => {})
+    const u1 = subscribeToReminders(user.uid, (rows) => { reminderItems.list = rows; sync() }, () => { })
+    const u2 = subscribeToTasks(user.uid, (rows) => { taskItems.list = rows; sync() }, () => { })
     return () => { active = false; u1?.(); u2?.() }
   }, [user?.uid])
 
@@ -153,8 +153,7 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
             end={item.end}
             onClick={onCloseMobile}
             className={({ isActive }) =>
-              `group flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-[13px] font-medium transition-all no-underline ${
-                isActive ? 'font-semibold shadow-sm' : ''
+              `group flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-[13px] font-medium transition-all no-underline ${isActive ? 'font-semibold shadow-sm' : ''
               }`
             }
             style={({ isActive }) => ({
@@ -205,9 +204,8 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex h-dvh w-64 flex-col justify-between overflow-hidden px-3.5 py-4 transition-transform duration-200 lg:translate-x-0 ${
-          mobileOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        className={`fixed inset-y-0 left-0 z-50 flex h-dvh w-64 flex-col justify-between overflow-hidden px-3.5 py-4 transition-transform duration-200 lg:translate-x-0 ${mobileOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
         style={sidebarStyle}
       >
         <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden">
@@ -250,7 +248,7 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
           <button
             type="button"
             onClick={() => setNotifOpen((v) => !v)}
-            className="flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-2 text-[13px] font-semibold shadow-sm transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+            className="flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-2 text-[11.5px] font-semibold shadow-sm transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
             style={{
               backgroundColor: '#fca5a5',
               color: '#450a0a',
@@ -264,7 +262,7 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
               >
                 <Bell size={15} weight="duotone" />
               </span>
-              <span>Notifications</span>
+              <span className='text-sm font-semibold text-neutral-700' >Notifications</span>
             </span>
             {unreadCount > 0 && (
               <span className="rounded-full bg-red-700 px-2 py-0.5 text-[10px] font-bold text-white tabular-nums">
@@ -277,7 +275,7 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
           <button
             type="button"
             onClick={toggleTheme}
-            className="flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-2 text-[13px] font-semibold shadow-sm transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+            className="flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-2 text-[11.5px] font-semibold shadow-sm transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
             style={{
               backgroundColor: '#fcd34d',
               color: '#451a03',
@@ -291,7 +289,7 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
               >
                 {dark ? <Moon size={15} weight="duotone" /> : <Sun size={15} weight="duotone" />}
               </span>
-              <span>{dark ? 'Dark mode' : 'Light mode'}</span>
+              <span className='text-sm font-semibold text-neutral-700'>{dark ? 'Dark mode' : 'Light mode'}</span>
             </span>
             <span
               className="relative inline-flex h-5 w-9 items-center rounded-full transition-colors"

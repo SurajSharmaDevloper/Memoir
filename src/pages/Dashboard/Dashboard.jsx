@@ -28,6 +28,7 @@ import BannerHeader from '@/components/molecules/BannerHeader/BannerHeader'
 import StatCard from '@/components/molecules/StatCard/StatCard'
 import WidgetCard from '@/components/molecules/WidgetCard/WidgetCard'
 import Button from '@/components/atoms/Button/Button'
+import Input from '@/components/atoms/Input/Input'
 import Badge from '@/components/atoms/Badge/Badge'
 import { SkeletonGrid } from '@/components/atoms/Skeleton/Skeleton'
 
@@ -256,17 +257,13 @@ export default function Dashboard() {
           }
         >
           <form onSubmit={handleQuickAdd} className="flex items-center gap-2">
-            <input
+            <Input
               type="text"
+              size="sm"
               value={quickTitle}
               onChange={(e) => setQuickTitle(e.target.value)}
               placeholder="Quick add a task…"
-              className="h-9 min-w-0 flex-1 rounded-xl px-3 text-sm outline-none focus:ring-2 focus:ring-amber-400"
-              style={{
-                backgroundColor: dark ? 'rgba(15,23,42,0.55)' : '#ffffff',
-                color: dark ? '#f8fafc' : '#0f172a',
-                border: `1px solid ${dark ? 'rgba(255,255,255,0.14)' : 'rgba(15,23,42,0.14)'}`,
-              }}
+              className="min-w-0 flex-1"
             />
             <Button type="submit" size="sm" variant="sage" loading={adding} loadingText="Adding…" leftIcon={<PlusCircle size={16} weight="duotone" />}>
               Add

@@ -7,6 +7,7 @@ import BannerHeader, { PAGE_BANNERS } from '@/components/molecules/BannerHeader/
 import StatCard from '@/components/molecules/StatCard/StatCard'
 import EmptyState from '@/components/molecules/EmptyState/EmptyState'
 import Button from '@/components/atoms/Button/Button'
+import Input from '@/components/atoms/Input/Input'
 import Badge from '@/components/atoms/Badge/Badge'
 import { getMatteCardStyle } from '@/components/molecules/MatteCard/tones'
 import { SkeletonGrid } from '@/components/atoms/Skeleton/Skeleton'
@@ -88,20 +89,18 @@ export default function Reminders() {
       </section>
 
       <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-3 rounded-2xl p-4 sm:grid-cols-12" style={getMatteCardStyle('indigo', dark)}>
-        <input
+        <Input
           type="text"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Remind me to…"
-          className="h-10 rounded-xl px-3.5 text-sm outline-none sm:col-span-6"
-          style={{ backgroundColor: dark ? 'rgba(15,23,42,0.55)' : '#fff', border: `1px solid ${dark ? 'rgba(255,255,255,0.14)' : 'rgba(15,23,42,0.14)'}` }}
+          className="sm:col-span-6"
         />
-        <input
+        <Input
           type="datetime-local"
           value={dateStr}
           onChange={(e) => setDateStr(e.target.value)}
-          className="h-10 rounded-xl px-3 text-sm outline-none sm:col-span-4"
-          style={{ backgroundColor: dark ? 'rgba(15,23,42,0.55)' : '#fff', border: `1px solid ${dark ? 'rgba(255,255,255,0.14)' : 'rgba(15,23,42,0.14)'}` }}
+          className="sm:col-span-4"
         />
         <Button type="submit" variant="amber" className="sm:col-span-2" loading={saving} loadingText="Saving…" leftIcon={<PlusCircle size={16} weight="duotone" />}>
           {editingId ? 'Update' : 'Add'}

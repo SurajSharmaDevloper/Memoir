@@ -9,6 +9,7 @@ import { firebaseGoogleSignIn } from '@/services/firebase/auth'
 import { getMatteCardStyle } from '@/components/molecules/MatteCard/tones'
 import Logo from '@/components/atoms/Logo/Logo'
 import Button from '@/components/atoms/Button/Button'
+import Input from '@/components/atoms/Input/Input'
 
 export default function Login() {
   const { dark } = useAppTheme()
@@ -59,23 +60,21 @@ export default function Login() {
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
           {error && <p className="rounded-xl bg-red-500/15 px-3 py-2 text-xs font-medium text-red-500">{error}</p>}
-          <input
+          <Input
             type="email"
+            size="lg"
             required
             placeholder="Email address"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="h-11 rounded-xl px-4 text-sm outline-none focus:ring-2 focus:ring-amber-400"
-            style={{ backgroundColor: dark ? 'rgba(15,23,42,0.6)' : '#fff', border: `1px solid ${dark ? 'rgba(255,255,255,0.14)' : 'rgba(15,23,42,0.14)'}` }}
           />
-          <input
+          <Input
             type="password"
+            size="lg"
             required
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="h-11 rounded-xl px-4 text-sm outline-none focus:ring-2 focus:ring-amber-400"
-            style={{ backgroundColor: dark ? 'rgba(15,23,42,0.6)' : '#fff', border: `1px solid ${dark ? 'rgba(255,255,255,0.14)' : 'rgba(15,23,42,0.14)'}` }}
           />
           <Button type="submit" variant="amber" size="lg" fullWidth loading={loading} loadingText="Signing in…" leftIcon={<SignIn size={18} weight="duotone" />}>
             Sign In
