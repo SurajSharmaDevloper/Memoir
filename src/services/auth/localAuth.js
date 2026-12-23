@@ -40,6 +40,10 @@ export function saveFirebaseUser(firebaseUser) {
 }
 
 export function observeAuth(callback, onError) {
+  if (!auth) {
+    onError?.(new Error('Firebase is not configured. Check your VITE_FIREBASE_* environment variables.'))
+    return () => {}
+  }
   return onAuthStateChanged(auth, (firebaseUser) => {
     if (firebaseUser) {
       callback(saveFirebaseUser(firebaseUser))
