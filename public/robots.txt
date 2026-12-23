@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Allow: /guest/
+Allow: /login
+Allow: /register
+Allow: /contact
+
+Disallow: /profile
+Disallow: /bin
+Disallow: /archived
+Disallow: /library
+Disallow: /medias
+
+Sitemap: https://memoir-pm22.vercel.app/sitemap.xml

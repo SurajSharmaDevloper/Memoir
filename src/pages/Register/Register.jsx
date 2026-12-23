@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useDispatch } from 'react-redux'
 import { ArrowRight, CheckCircle, EnvelopeSimple, Lock, User, UserPlus } from '@phosphor-icons/react'
 import { useAppTheme } from '@/hooks/useAppTheme'
+import { useRouteSeo } from '@/hooks/useRouteSeo'
 import { setAuthUser } from '@/features/auth/authSlice'
 import { getAuthErrorMessage, saveFirebaseUser, signUpLocal } from '@/services/auth/localAuth'
 import { firebaseGoogleSignIn } from '@/services/firebase/auth'
@@ -15,6 +16,7 @@ import GoogleIcon from '@/components/atoms/GoogleIcon/GoogleIcon'
 const AUTH_BG = 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80'
 
 export default function Register() {
+  useRouteSeo('/register')
   const { dark } = useAppTheme()
   const dispatch = useDispatch()
   const navigate = useNavigate()

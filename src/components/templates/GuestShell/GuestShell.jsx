@@ -14,6 +14,7 @@ import {
 } from '@phosphor-icons/react'
 import { useAppTheme } from '@/hooks/useAppTheme'
 import { useAuth } from '@/hooks/useAuth'
+import { useRouteSeo } from '@/hooks/useRouteSeo'
 import { getMattePanelStyle } from '@/components/molecules/MatteCard/tones'
 import Logo from '@/components/atoms/Logo/Logo'
 import Button from '@/components/atoms/Button/Button'
@@ -30,6 +31,7 @@ export default function GuestShell() {
   const { user, loading } = useAuth()
   const { dark, toggleTheme } = useAppTheme()
   const location = useLocation()
+  useRouteSeo(location.pathname)
   const navigate = useNavigate()
   const [mobileOpen, setMobileOpen] = useState(false)
 

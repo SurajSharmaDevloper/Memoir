@@ -42,9 +42,8 @@ if (!isFirebaseConfigured) {
             Firebase Configuration Missing
           </h1>
           <p style={{ fontSize: '14px', color: '#526075', lineHeight: 1.5, marginBottom: '16px' }}>
-            This deployment is missing required environment variables. Add them in your hosting
-            provider (Netlify &rarr; Site configuration &rarr; Environment variables) and trigger a
-            fresh redeploy.
+            This build is missing required Firebase environment variables. Add them to your
+            <code>.env</code> file before running <code>npm run build</code> and redeploying.
           </p>
           <ul
             style={{

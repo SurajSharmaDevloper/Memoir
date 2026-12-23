@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { List } from '@phosphor-icons/react'
 import { useAppTheme } from '@/hooks/useAppTheme'
+import { useRouteSeo } from '@/hooks/useRouteSeo'
 import Sidebar from '@/components/organisms/Sidebar/Sidebar'
 import Footer from '@/components/organisms/Footer/Footer'
 import Logo from '@/components/atoms/Logo/Logo'
@@ -11,6 +12,7 @@ import Button from '@/components/atoms/Button/Button'
 export default function AppShell() {
   const { dark } = useAppTheme()
   const location = useLocation()
+  useRouteSeo(location.pathname)
   const [mobileOpen, setMobileOpen] = useState(false)
   const hideFooter = ['/profile', '/settings', '/login', '/register'].includes(location.pathname)
 
