@@ -33,6 +33,7 @@ export function saveFirebaseUser(firebaseUser) {
     uid: firebaseUser.uid,
     name: firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'Memoir User',
     email: firebaseUser.email,
+    photoURL: firebaseUser.photoURL || '',
   }
   localStorage.setItem(SESSION_KEY, JSON.stringify(user))
   return user

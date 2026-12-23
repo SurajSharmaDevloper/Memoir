@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useDispatch } from 'react-redux'
-import { GoogleLogo, SignIn } from '@phosphor-icons/react'
+import { ArrowRight, CheckCircle, EnvelopeSimple, Lock, SignIn } from '@phosphor-icons/react'
 import { useAppTheme } from '@/hooks/useAppTheme'
 import { setAuthUser } from '@/features/auth/authSlice'
 import { getAuthErrorMessage, saveFirebaseUser, signInLocal } from '@/services/auth/localAuth'
@@ -10,6 +10,9 @@ import { getMatteCardStyle } from '@/components/molecules/MatteCard/tones'
 import Logo from '@/components/atoms/Logo/Logo'
 import Button from '@/components/atoms/Button/Button'
 import Input from '@/components/atoms/Input/Input'
+import GoogleIcon from '@/components/atoms/GoogleIcon/GoogleIcon'
+
+const AUTH_BG = 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80'
 
 export default function Login() {
   const { dark } = useAppTheme()
@@ -49,47 +52,124 @@ export default function Login() {
 
   return (
     <div
-      className="flex min-h-dvh items-center justify-center p-4"
-      style={{ backgroundColor: dark ? '#0b1120' : '#f4f6fa', color: dark ? '#f8fafc' : '#0f172a' }}
+      className="flex min-h-dvh items-center justify-center p-4 sm:p-6"
+      style={{ backgroundColor: dark ? '#0b1120' : '#f4f6fa', color: dark ? '#f8fafc' : '#263244' }}
     >
-      <div className="w-full max-w-md rounded-3xl p-8" style={getMatteCardStyle('blue', dark)}>
-        <div className="mb-6 flex flex-col items-center gap-3 text-center">
-          <Logo size="lg" />
-          <p className="text-sm opacity-75">Sign in to your calm, organized workspace.</p>
+      <div
+        className="grid w-full max-w-4xl grid-cols-1 overflow-hidden rounded-3xl shadow-xl lg:grid-cols-12"
+        style={getMatteCardStyle('blue', dark)}
+      >
+        {/* Left scenic brand showcase (desktop) */}
+        <div
+          className="relative hidden flex-col justify-between p-8 text-white lg:col-span-5 lg:flex"
+          style={{
+            backgroundImage: `linear-gradient(155deg, rgba(15,23,42,0.58) 0%, rgba(15,23,42,0.34) 55%, rgba(15,23,42,0.62) 100%), url("${AUTH_BG}")`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        >
+          <div className="inline-flex w-fit rounded-xl bg-white/90 px-3 py-1.5 shadow-sm">
+            <img src={new URL('@/assets/images/Memoir_Light_logo.png', import.meta.url).href} alt="Memoir" className="h-7 w-auto object-contain" />
+          </div>
+          <div className="flex flex-col gap-3">
+            <h2 className="text-2xl font-bold leading-tight text-white" style={{ textShadow: '0 2px 10px rgba(0,0,0,0.4)' }}>
+              Your calm, unified workspace.
+            </h2>
+            <p className="text-sm text-slate-100/90">
+              Sync notes, tasks, calendar events, and reminders securely across every device.
+            </p>
+            <div className="mt-2 flex flex-col gap-2 text-xs text-slate-100">
+              {['Real-time Firebase cloud sync', 'Private on-device Library & Gallery', 'Dual light & dark matte workspace'].map((pt) => (
+                <span key={pt} className="inline-flex items-center gap-2">
+                  <CheckCircle size={15} weight="fill" className="text-amber-300" />
+                  {pt}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
-          {error && <p className="rounded-xl bg-red-500/15 px-3 py-2 text-xs font-medium text-red-500">{error}</p>}
-          <Input
-            type="email"
-            size="lg"
-            required
-            placeholder="Email address"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-          <Input
-            type="password"
-            size="lg"
-            required
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-          <Button type="submit" variant="amber" size="lg" fullWidth loading={loading} loadingText="Signing in…" leftIcon={<SignIn size={18} weight="duotone" />}>
-            Sign In
-          </Button>
-          <Button variant="outline" size="lg" fullWidth leftIcon={<GoogleLogo size={18} weight="bold" />} onClick={handleGoogle}>
-            Continue with Google
-          </Button>
-        </form>
+        {/* Right form panel */}
+        <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-7">
+          <div className="mb-6 flex flex-col items-start gap-2">
+            <div className="lg:hidden"><Logo size="md" /></div>
+            <h1 className="text-2xl font-bold">Welcome back</h1>
+            <p className="text-sm opacity-75">Sign in to access your cloud-synced Memoir workspace.</p>
+          </div>
 
-        <p className="mt-5 text-center text-xs opacity-75">
-          New to Memoir?{' '}
-          <Link to="/register" className="font-semibold text-amber-500 underline">
-            Create an account
-          </Link>
-        </p>
+          <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
+            {error && (
+              <p className="rounded-xl border border-red-400/40 bg-red-500/10 px-3.5 py-2.5 text-xs font-medium text-red-500">
+                {error}
+              </p>
+            )}
+            <Input
+              type="email"
+              size="lg"
+              label="Email Address"
+              required
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              icon={<EnvelopeSimple size={18} weight="duotone" />}
+            />
+            <Input
+              type="password"
+              size="lg"
+              label="Password"
+              required
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              icon={<Lock size={18} weight="duotone" />}
+            />
+            <Button
+              type="submit"
+              variant="amber"
+              size="lg"
+              fullWidth
+              className="mt-1"
+              loading={loading}
+              loadingText="Signing in…"
+              leftIcon={<SignIn size={18} weight="duotone" />}
+            >
+              Sign In
+            </Button>
+
+            <div className="my-1 flex items-center gap-3 text-[11px] font-semibold uppercase opacity-50">
+              <span className="h-px flex-1 bg-current" />
+              <span>or</span>
+              <span className="h-px flex-1 bg-current" />
+            </div>
+
+            <Button
+              variant="outline"
+              size="lg"
+              fullWidth
+              leftIcon={<GoogleIcon size={18} />}
+              onClick={handleGoogle}
+            >
+              Continue with Google
+            </Button>
+
+            <Button
+              to="/guest/notes"
+              variant="neutral"
+              size="md"
+              fullWidth
+              rightIcon={<ArrowRight size={15} />}
+            >
+              Continue as Guest (Local Storage)
+            </Button>
+          </form>
+
+          <p className="mt-5 text-center text-xs opacity-75">
+            New to Memoir?{' '}
+            <Link to="/register" className="font-bold text-amber-600 underline dark:text-amber-400">
+              Create an account
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   )

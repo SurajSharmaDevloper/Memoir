@@ -88,9 +88,10 @@ export default function Reminders() {
         <StatCard sub="FINISHED" label="Completed" value={completedCount} hint="Checked off" icon={<CheckCircle size={28} weight="duotone" />} tone="sage" />
       </section>
 
-      <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-3 rounded-2xl p-4 sm:grid-cols-12" style={getMatteCardStyle('indigo', dark)}>
+      <form onSubmit={handleSubmit} className="grid grid-cols-1 items-end gap-3 rounded-2xl p-4 sm:grid-cols-12" style={getMatteCardStyle('indigo', dark)}>
         <Input
           type="text"
+          label="Reminder"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Remind me to…"
@@ -98,6 +99,8 @@ export default function Reminders() {
         />
         <Input
           type="datetime-local"
+          label="Date & Time"
+          placeholder="Select date & time"
           value={dateStr}
           onChange={(e) => setDateStr(e.target.value)}
           className="sm:col-span-4"

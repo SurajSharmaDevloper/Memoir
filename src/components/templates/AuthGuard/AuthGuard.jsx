@@ -80,7 +80,7 @@ function WorkspaceSkeleton() {
 export default function AuthGuard() {
   const { user, loading, error } = useAuth()
   if (loading) return <WorkspaceSkeleton />
-  if (error && !user) return <Navigate to="/login" replace />
-  if (!user) return <Navigate to="/login" replace />
+  if (error && !user) return <Navigate to="/guest/notes" replace />
+  if (!user) return <Navigate to="/guest/notes" replace />
   return <Outlet />
 }

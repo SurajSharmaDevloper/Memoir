@@ -2,6 +2,7 @@ import { createBrowserRouter, Navigate } from 'react-router-dom'
 import AuthGuard from '@/components/templates/AuthGuard/AuthGuard'
 import PublicOnlyRoute from '@/components/templates/PublicOnlyRoute/PublicOnlyRoute'
 import AppShell from '@/components/templates/AppShell/AppShell'
+import GuestShell from '@/components/templates/GuestShell/GuestShell'
 import Dashboard from '@/pages/Dashboard/Dashboard'
 import Notes from '@/pages/Notes/Notes'
 import Todos from '@/pages/Todos/Todos'
@@ -15,6 +16,9 @@ import Profile from '@/pages/Profile/Profile'
 import Contact from '@/pages/Contact/Contact'
 import Login from '@/pages/Login/Login'
 import Register from '@/pages/Register/Register'
+import GuestNotes from '@/pages/Guest/GuestNotes'
+import GuestTodos from '@/pages/Guest/GuestTodos'
+import GuestCalendar from '@/pages/Guest/GuestCalendar'
 import NotFound from '@/pages/NotFound/NotFound'
 
 export const router = createBrowserRouter([
@@ -25,12 +29,18 @@ export const router = createBrowserRouter([
       { path: '/login/phone', element: <Login /> },
       { path: '/register', element: <Register /> },
       { path: '/register/phone', element: <Register /> },
-      { path: '/import', element: <Navigate to="/login" replace /> },
+      { path: '/import', element: <Navigate to="/guest/notes" replace /> },
     ],
   },
-  { path: '/guest/notes', element: <Navigate to="/login" replace /> },
-  { path: '/guest/calendar', element: <Navigate to="/login" replace /> },
-  { path: '/guest/todos', element: <Navigate to="/login" replace /> },
+  {
+    element: <GuestShell />,
+    children: [
+      { path: '/guest', element: <Navigate to="/guest/notes" replace /> },
+      { path: '/guest/notes', element: <GuestNotes /> },
+      { path: '/guest/todos', element: <GuestTodos /> },
+      { path: '/guest/calendar', element: <GuestCalendar /> },
+    ],
+  },
   {
     element: <AuthGuard />,
     children: [

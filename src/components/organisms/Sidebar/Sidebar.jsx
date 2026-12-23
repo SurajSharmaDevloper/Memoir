@@ -210,7 +210,10 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
       >
         <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden">
           {/* Logo */}
-          <div className="flex items-center justify-between px-1">
+          <div
+            className="flex items-center justify-between px-1 pb-3"
+            style={{ borderBottom: `1px solid ${dark ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.10)'}` }}
+          >
             <button
               type="button"
               onClick={() => { navigate('/'); onCloseMobile?.() }}
@@ -219,14 +222,17 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
             >
               <Logo size="md" />
             </button>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="lg:hidden"
-              onClick={onCloseMobile}
-              aria-label="Close sidebar"
-              leftIcon={<X size={16} />}
-            />
+            {mobileOpen && (
+              <span className="lg:hidden">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={onCloseMobile}
+                  aria-label="Close sidebar"
+                  leftIcon={<X size={16} />}
+                />
+              </span>
+            )}
           </div>
 
           {/* Nav (no visible scrollbar) */}
@@ -282,14 +288,17 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
               border: 'none',
             }}
           >
-            <span className="flex items-center gap-2.5">
+            <span className="flex items-center gap-2.5 text-left">
               <span
-                className="grid h-7 w-7 place-items-center rounded-lg"
+                className="grid h-7 w-7 shrink-0 place-items-center rounded-lg"
                 style={{ backgroundColor: 'rgba(255,255,255,0.45)', color: '#78350f' }}
               >
                 {dark ? <Moon size={15} weight="duotone" /> : <Sun size={15} weight="duotone" />}
               </span>
-              <span className='text-sm font-semibold text-neutral-700'>{dark ? 'Dark mode' : 'Light mode'}</span>
+              <span className="flex flex-col leading-tight">
+                <span className="text-[11.5px] font-bold">Mode</span>
+                <span className="text-[10px] font-medium opacity-80">{dark ? 'Dark mode' : 'Light mode'}</span>
+              </span>
             </span>
             <span
               className="relative inline-flex h-5 w-9 items-center rounded-full transition-colors"

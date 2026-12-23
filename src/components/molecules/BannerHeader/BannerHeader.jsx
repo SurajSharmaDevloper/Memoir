@@ -18,7 +18,8 @@ export default function BannerHeader({ image, badge, title, subtitle, icon, acti
     <header
       className={`flex flex-col justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center ${minHeight} ${className}`}
       style={{
-        backgroundImage: `linear-gradient(120deg, rgba(15,23,42,${dark ? '0.44' : '0.34'}) 0%, rgba(15,23,42,${dark ? '0.24' : '0.18'}) 55%, rgba(15,23,42,${dark ? '0.10' : '0.06'}) 100%), url("${image}")`,
+        backgroundColor: '#1e3a5f',
+        backgroundImage: `linear-gradient(120deg, rgba(15,23,42,${dark ? '0.44' : '0.34'}) 0%, rgba(15,23,42,${dark ? '0.24' : '0.18'}) 55%, rgba(15,23,42,${dark ? '0.10' : '0.06'}) 100%), url("${image}"), linear-gradient(125deg, #2563eb 0%, #5b46b8 55%, #b45309 100%)`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         border: `1px solid ${dark ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.18)'}`,
